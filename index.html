@@ -1,61 +1,1956 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>心象秘境 · 下载</title>
-<meta name="description" content="心象秘境 · 塔罗星盘与天命罗盘（已闭源）">
-<style>
-  :root { --ink:#12161c; --sub:#5b6573; --line:#e3e7ee; --bg:#fafbfd; --accent:#1f5fd0; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-    font:16px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
-  .wrap { max-width:820px; margin:0 auto; padding:64px 24px 72px; }
-  h1 { font-size:34px; letter-spacing:-.5px; margin:0 0 6px; }
-  .tag { color:var(--sub); margin:0 0 4px; font-size:17px; }
-  .sub { color:var(--sub); font-size:14.5px; margin:0; }
-  .bar { height:3px; width:52px; background:var(--accent); margin:26px 0 30px; }
-  .ver { font-size:14px; color:var(--sub); margin-bottom:16px; }
-  .ver b { color:var(--ink); }
-  .dl { display:flex; align-items:center; gap:14px; padding:16px 18px; margin-bottom:12px;
-    background:#fff; border:1px solid var(--line); border-radius:10px;
-    text-decoration:none; color:inherit; transition:.15s; }
-  .dl:hover { border-color:var(--accent); transform:translateY(-1px);
-    box-shadow:0 6px 18px rgba(31,95,208,.10); }
-  .ext { flex:0 0 auto; font-size:11px; font-weight:700; letter-spacing:.06em;
-    text-transform:uppercase; color:var(--accent); border:1px solid currentColor;
-    border-radius:4px; padding:2px 6px; }
-  .fname { flex:1 1 auto; font-family:ui-monospace,Consolas,monospace; font-size:14px;
-    word-break:break-all; }
-  .fsize { flex:0 0 auto; color:var(--sub); font-size:13px; }
-  .go { flex:0 0 auto; color:var(--accent); font-size:14px; font-weight:600; }
-  .empty { color:var(--sub); background:#fff; border:1px dashed var(--line);
-    border-radius:10px; padding:22px; text-align:center; }
-  .links { margin-top:28px; font-size:14.5px; }
-  .links a { color:var(--accent); text-decoration:none; margin-right:20px; }
-  .links a:hover { text-decoration:underline; }
-  footer { margin-top:46px; padding-top:18px; border-top:1px solid var(--line);
-    color:var(--sub); font-size:13px; }
-  footer a { color:var(--sub); }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>心象秘境 · 塔罗星盘与天命罗盘</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Serif+SC:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-obsidian: #0b0814;
+            --bg-midnight: #151026;
+            --gold-main: #d4af37;
+            --gold-bright: #f3e5ab;
+            --gold-dim: rgba(212, 175, 55, 0.3);
+            --amethyst: #5d2a5c;
+            --crimson: #7f2438;
+            --parchment: #ebe1cc;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+            background: radial-gradient(circle at 50% 12%, #1d1538 0%, #0f0b1d 52%, #0b0814 100%);
+            color: var(--parchment);
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', Georgia, serif;
+        }
+
+        /* 星空金色尘埃画布 */
+        #cosmos-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* 背景旋转金色星盘水印 */
+        .astrolabe-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: min(88vw, 760px);
+            height: min(88vw, 760px);
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.065;
+        }
+
+        /* 烫金双线塔罗面板 */
+        .tarot-panel {
+            background: linear-gradient(160deg, rgba(24, 18, 44, 0.88) 0%, rgba(11, 8, 20, 0.94) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.48);
+            box-shadow:
+                0 18px 50px rgba(0, 0, 0, 0.72),
+                inset 0 0 0 4px rgba(11, 8, 20, 0.88),
+                inset 0 0 0 5px rgba(212, 175, 55, 0.22),
+                inset 0 0 32px rgba(93, 42, 92, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: relative;
+        }
+
+        /* 烫金流光主按钮 */
+        .btn-gold {
+            background: linear-gradient(135deg, #b88a24 0%, #f3e5ab 46%, #c89828 100%);
+            color: #120c1c;
+            border: 1px solid #f3e5ab;
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.56), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+            filter: brightness(1.05);
+        }
+        .btn-gold:active:not(:disabled) {
+            transform: translateY(0) scale(0.98);
+        }
+        .btn-gold:disabled {
+            opacity: 0.36;
+            filter: grayscale(0.75);
+            cursor: not-allowed;
+        }
+
+        /* 秘境次级按钮 */
+        .btn-arcane {
+            background: rgba(21, 16, 38, 0.86);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            color: var(--gold-bright);
+            transition: all 0.22s ease;
+        }
+        .btn-arcane:hover:not(:disabled) {
+            background: rgba(93, 42, 92, 0.45);
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 16px rgba(212, 175, 55, 0.26);
+        }
+        .btn-arcane.is-active {
+            background: rgba(93, 42, 92, 0.58);
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.32);
+        }
+
+        /* 自定义优雅金色音量滑块 */
+        input[type="range"].gold-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(212, 175, 55, 0.25);
+            height: 4px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"].gold-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #f3e5ab;
+            border: 1.5px solid #d4af37;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.65);
+            cursor: pointer;
+        }
+
+        /* 幕次渐显动画 */
+        .act-section {
+            display: none;
+            animation: actFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .act-section.active {
+            display: block;
+        }
+        @keyframes actFadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 星盘缓慢旋转 */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .spin-slow { animation: spinSlow 60s linear infinite; transform-origin: center; }
+        .spin-reverse { animation: spinReverse 40s linear infinite; transform-origin: center; }
+
+        /* 地标脉冲 */
+        @keyframes runePulse {
+            0% { transform: scale(0.9); opacity: 0.72; }
+            75% { transform: scale(1.48); opacity: 0; }
+            100% { transform: scale(1.48); opacity: 0; }
+        }
+        .landmark-node {
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .landmark-node:hover {
+            transform: scale(1.13);
+        }
+        .rune-ring {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: runePulse 3s ease-out infinite;
+        }
+
+        /* 3D 塔罗翻转卡片 */
+        .tarot-perspective {
+            perspective: 1200px;
+        }
+        .tarot-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .tarot-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .tarot-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            background: linear-gradient(160deg, #1b1332 0%, #0d0919 100%);
+            transform: rotateY(0deg) translateZ(1px);
+        }
+        .tarot-face-back {
+            transform: rotateY(180deg) translateZ(1px);
+        }
+
+        /* 炼金天平物理倾斜 */
+        #alchemical-beam {
+            transition: transform 0.45s cubic-bezier(0.34, 1.38, 0.64, 1);
+            transform-origin: 200px 62px;
+        }
+        #alchemical-pan-left, #alchemical-pan-right {
+            transition: transform 0.45s cubic-bezier(0.34, 1.38, 0.64, 1);
+        }
+
+        /* 魔力液柱微光 */
+        .mana-fill {
+            background: linear-gradient(90deg, rgba(93, 42, 92, 0.9), #d4af37, #f3e5ab);
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.52);
+            transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
 </head>
-<body>
-  <div class="wrap">
-    <h1>心象秘境</h1>
-    <p class="tag">心象秘境 · 塔罗星盘与天命罗盘（已闭源）</p>
-    
-    <div class="bar"></div>
-    <div class="ver">当前暂无公开构建产物</div>
-      <p class="empty">本项目已闭源，不提供公开下载与源代码。</p>
-    <div class="links">
-      <a href="https://github.com/1752370874-blip/mind-sanctuary/releases">全部版本</a>
-      <a href="https://github.com/1752370874-blip/mind-sanctuary">仓库主页</a>
-      <a href="./LICENSE">许可协议</a>
+<body class="relative selection:bg-[#d4af37]/30 selection:text-[#f3e5ab]">
+    <!-- 背景星空与金色尘埃 -->
+    <canvas id="cosmos-canvas"></canvas>
+
+    <!-- 背景旋转金色星盘水印 -->
+    <div class="astrolabe-watermark" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="w-full h-full">
+            <g class="spin-slow" stroke="#d4af37" fill="none">
+                <circle cx="200" cy="200" r="190" stroke-width="1" stroke-dasharray="8 6"/>
+                <circle cx="200" cy="200" r="165" stroke-width="0.8"/>
+                <polygon points="200,25 352,288 48,288" stroke-width="0.8"/>
+                <polygon points="200,375 352,112 48,112" stroke-width="0.8"/>
+            </g>
+            <g class="spin-reverse" stroke="#f3e5ab" fill="none">
+                <circle cx="200" cy="200" r="115" stroke-width="0.8" stroke-dasharray="4 4"/>
+                <line x1="200" y1="15" x2="200" y2="385" stroke-width="0.6"/>
+                <line x1="15" y1="200" x2="385" y2="200" stroke-width="0.6"/>
+            </g>
+        </svg>
     </div>
-    <footer>
-      本软件为闭源专有软件，仅许可免费下载与使用，禁止复制、修改、再分发及商业使用。<br>
-      © 2026 1752370874-blip（岁月在天河）。保留所有权利。
-    </footer>
-  </div>
+
+    <!-- 顶部秘境 Toast 提示 -->
+    <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-md"></div>
+
+    <!-- 常驻顶部 HUD 与录音室级音频控制台 -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-[#0b0814]/88 backdrop-blur-md border-b border-[#d4af37]/30 px-3 sm:px-6 py-2.5">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+            <!-- 品牌徽章 -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <svg class="w-7 h-7 text-[#d4af37] shrink-0" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <path d="M20 5 L23 17 L35 20 L23 23 L20 35 L17 23 L5 20 L17 17 Z" fill="currentColor" opacity="0.92"/>
+                    <circle cx="20" cy="20" r="3" fill="#0b0814"/>
+                </svg>
+                <div class="leading-tight">
+                    <div class="text-sm sm:text-base font-bold tracking-[0.18em] text-[#f3e5ab]">心象秘境</div>
+                    <div class="hidden sm:block text-[10px] font-cinzel tracking-[0.22em] text-[#d4af37]/75">MIND SANCTUARY</div>
+                </div>
+            </div>
+
+            <!-- 步进符文 (I · II · III · IV) -->
+            <nav id="hud-steps" class="hidden lg:flex items-center gap-2 text-xs font-cinzel tracking-widest">
+                <span id="rune-step-1" class="px-2.5 py-1 rounded-full border border-[#d4af37]/25 text-[#ebe1cc]/45 transition">I · 星图</span>
+                <span class="text-[#d4af37]/40">✦</span>
+                <span id="rune-step-2" class="px-2.5 py-1 rounded-full border border-[#d4af37]/25 text-[#ebe1cc]/45 transition">II · 圣物</span>
+                <span class="text-[#d4af37]/40">✦</span>
+                <span id="rune-step-3" class="px-2.5 py-1 rounded-full border border-[#d4af37]/25 text-[#ebe1cc]/45 transition">III · 天平</span>
+                <span class="text-[#d4af37]/40">✦</span>
+                <span id="rune-step-4" class="px-2.5 py-1 rounded-full border border-[#d4af37]/25 text-[#ebe1cc]/45 transition">IV · 启示</span>
+            </nav>
+
+            <!-- 音频控制台：互动音效 + 秘境乐章 + 音量滑块 -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button id="btn-sfx-toggle" onclick="toggleSFX()" class="btn-arcane is-active px-2.5 sm:px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 cursor-pointer" title="开启或关闭互动音效">
+                    <span id="sfx-icon">🔊</span>
+                    <span class="hidden sm:inline">互动音效</span>
+                </button>
+                <button id="btn-ambient-toggle" onclick="toggleAmbientUI()" class="btn-arcane px-2.5 sm:px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 cursor-pointer" title="开启或关闭生成式竖琴秘境乐章">
+                    <span id="ambient-icon">🎵</span>
+                    <span class="hidden sm:inline">秘境乐章</span>
+                </button>
+                <div class="hidden md:flex items-center gap-1.5 pl-1.5 border-l border-[#d4af37]/25" title="主音量调节">
+                    <span class="text-[11px] text-[#d4af37]/80">🔉</span>
+                    <input id="master-volume" type="range" min="0" max="100" value="72" oninput="updateMasterVolume(this.value)" class="gold-slider w-16" aria-label="主音量">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容舞台 -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 pt-20 pb-16 min-h-screen flex flex-col justify-center">
+
+        <!-- ==================== 序章 · 星盘启封 ==================== -->
+        <section id="act-0" class="act-section active py-4">
+            <div class="tarot-panel rounded-2xl p-7 sm:p-12 max-w-2xl mx-auto text-center">
+                <span class="absolute top-3 left-3 text-[#d4af37]/60 text-xs font-cinzel">☽ ✦</span>
+                <span class="absolute top-3 right-3 text-[#d4af37]/60 text-xs font-cinzel">✦ ☾</span>
+                <span class="absolute bottom-3 left-3 text-[#d4af37]/60 text-xs font-cinzel">✧ ◈</span>
+                <span class="absolute bottom-3 right-3 text-[#d4af37]/60 text-xs font-cinzel">◈ ✧</span>
+
+                <!-- 旋转金色炼金星盘 SVG -->
+                <div class="w-40 h-40 sm:w-48 sm:h-48 mx-auto mb-6 relative">
+                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_24px_rgba(212,175,55,0.42)]">
+                        <defs>
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f3e5ab"/>
+                                <stop offset="50%" stop-color="#d4af37"/>
+                                <stop offset="100%" stop-color="#9a721c"/>
+                            </linearGradient>
+                        </defs>
+                        <g class="spin-slow">
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-dasharray="6 4"/>
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="0.8"/>
+                            <text x="100" y="18" text-anchor="middle" fill="#d4af37" font-size="9" font-family="Cinzel">XII</text>
+                            <text x="184" y="103" text-anchor="middle" fill="#d4af37" font-size="9" font-family="Cinzel">III</text>
+                            <text x="100" y="188" text-anchor="middle" fill="#d4af37" font-size="9" font-family="Cinzel">VI</text>
+                            <text x="16" y="103" text-anchor="middle" fill="#d4af37" font-size="9" font-family="Cinzel">IX</text>
+                        </g>
+                        <g class="spin-reverse">
+                            <polygon points="100,28 162,135 38,135" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.82"/>
+                            <polygon points="100,172 162,65 38,65" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.82"/>
+                            <circle cx="100" cy="100" r="42" fill="rgba(93,42,92,0.22)" stroke="#f3e5ab" stroke-width="1"/>
+                        </g>
+                        <path d="M100 72 L106 94 L128 100 L106 106 L100 128 L94 106 L72 100 L94 94 Z" fill="url(#goldGrad)"/>
+                        <circle cx="100" cy="100" r="5" fill="#0b0814" stroke="#f3e5ab" stroke-width="1.5"/>
+                    </svg>
+                </div>
+
+                <div class="font-cinzel text-[11px] sm:text-xs tracking-[0.35em] text-[#d4af37] mb-3">ARCANA · SUBCONSCIOUS COMPASS</div>
+                <h1 class="text-3xl sm:text-5xl font-black tracking-[0.14em] text-[#f3e5ab] mb-3">心象秘境</h1>
+                <p class="text-base sm:text-lg text-[#d4af37]/90 tracking-widest mb-5">塔罗星盘与天命罗盘</p>
+
+                <p class="text-sm sm:text-base text-[#ebe1cc]/85 leading-relaxed max-w-lg mx-auto mb-8">
+                    告别枯燥的世俗量表。踏入这座悬浮于星海深处的秘境，在<span class="text-[#f3e5ab]">星图游历</span>、<span class="text-[#f3e5ab]">四圣物魔力灌注</span>与<span class="text-[#f3e5ab]">炼金天平抉择</span>之中，你的每一次驻足与直觉，都将唤醒属于你的大阿卡纳本命塔罗与天命职业星轨。
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="beginSanctuary()" class="btn-gold px-10 py-4 rounded-xl font-bold text-base sm:text-lg tracking-[0.18em] inline-flex items-center gap-3 cursor-pointer">
+                        <span>✦ 开启星盘启示 ✦</span>
+                    </button>
+                </div>
+
+                <p class="mt-4 text-xs text-[#d4af37]/75">建议点击右上角「秘境乐章」，在空灵竖琴与钢片琴声中沉浸探索</p>
+
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-5 text-xs text-[#ebe1cc]/60">
+                    <span>🗺️ 秘境星图探索</span>
+                    <span>✨ 四圣物魔力灌注</span>
+                    <span>⚖️ 炼金天平抉择</span>
+                    <span>🔮 3D 本命塔罗揭晓</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 第一幕 · 秘境星图探索 ==================== -->
+        <section id="act-1" class="act-section">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+                <div>
+                    <div class="font-cinzel text-xs tracking-[0.28em] text-[#d4af37]">ACT I · ARCANE MAP</div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#f3e5ab] mt-1 tracking-wider">秘境星图探索</h2>
+                    <p class="text-xs sm:text-sm text-[#ebe1cc]/80 mt-1">你有 6 步星尘步数。随心前往任意秘境地标；再次点击已踏足之地，可触发「深度冥想」事件。</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="tarot-panel rounded-xl px-4 py-2 flex items-center gap-4">
+                        <div>
+                            <div class="text-[10px] text-[#d4af37]/80 tracking-wider">剩余星尘步数</div>
+                            <div class="text-lg font-bold text-[#f3e5ab] font-cinzel"><span id="steps-left">6</span> / 6</div>
+                        </div>
+                        <div class="w-px h-7 bg-[#d4af37]/30"></div>
+                        <div>
+                            <div class="text-[10px] text-[#d4af37]/80 tracking-wider">已探索秘境</div>
+                            <div class="text-lg font-bold text-[#f3e5ab] font-cinzel"><span id="unique-zones">0</span> / 6</div>
+                        </div>
+                    </div>
+                    <button id="btn-to-act2" onclick="goToAct2()" disabled class="btn-gold px-5 py-3 rounded-xl text-sm font-bold tracking-wider">
+                        前往圣物祭坛 →
+                    </button>
+                </div>
+            </div>
+
+            <!-- 奇幻星图 SVG -->
+            <div class="tarot-panel rounded-2xl p-3 sm:p-5">
+                <div class="rounded-xl overflow-hidden border border-[#d4af37]/35 bg-[#0b0814] relative">
+                    <svg id="arcane-map-svg" viewBox="0 0 900 520" class="w-full h-auto block select-none">
+                        <defs>
+                            <radialGradient id="mapBg" cx="50%" cy="50%" r="65%">
+                                <stop offset="0%" stop-color="#1e1538"/>
+                                <stop offset="65%" stop-color="#100b21"/>
+                                <stop offset="100%" stop-color="#0b0814"/>
+                            </radialGradient>
+                            <linearGradient id="continentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#261a42"/>
+                                <stop offset="50%" stop-color="#191230"/>
+                                <stop offset="100%" stop-color="#120c24"/>
+                            </linearGradient>
+                            <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                <feGaussianBlur stdDeviation="4" result="blur"/>
+                                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                            </filter>
+                        </defs>
+
+                        <rect width="900" height="520" fill="url(#mapBg)"/>
+                        <rect x="14" y="14" width="872" height="492" rx="10" fill="none" stroke="rgba(212,175,55,0.35)" stroke-width="1.2"/>
+                        <rect x="20" y="20" width="860" height="480" rx="8" fill="none" stroke="rgba(212,175,55,0.18)" stroke-width="0.8" stroke-dasharray="4 4"/>
+
+                        <!-- 背景星轨圆环 -->
+                        <g stroke="rgba(212,175,55,0.12)" fill="none">
+                            <circle cx="450" cy="260" r="220" stroke-dasharray="5 6"/>
+                            <circle cx="450" cy="260" r="150"/>
+                            <line x1="60" y1="260" x2="840" y2="260" stroke-dasharray="2 6"/>
+                            <line x1="450" y1="30" x2="450" y2="490" stroke-dasharray="2 6"/>
+                        </g>
+
+                        <!-- 奇幻秘境大陆轮廓 -->
+                        <path d="M 175 265 C 165 170, 265 95, 420 88 C 570 80, 710 130, 735 235 C 760 340, 645 435, 470 438 C 300 440, 185 355, 175 265 Z"
+                              fill="url(#continentGrad)" stroke="#d4af37" stroke-opacity="0.45" stroke-width="2" filter="url(#goldGlow)"/>
+
+                        <!-- 秘境魔力灵脉连线 -->
+                        <g stroke="rgba(212,175,55,0.32)" stroke-width="1.4" stroke-dasharray="5 5" fill="none">
+                            <path d="M 245 190 L 450 135 L 655 190 L 665 340 L 450 390 L 240 340 Z"/>
+                            <path d="M 245 190 L 665 340"/>
+                            <path d="M 655 190 L 240 340"/>
+                            <path d="M 450 135 L 450 390"/>
+                        </g>
+
+                        <!-- 右下角古典罗盘玫瑰 -->
+                        <g transform="translate(820, 440)" opacity="0.55">
+                            <circle cx="0" cy="0" r="28" fill="none" stroke="#d4af37" stroke-width="1"/>
+                            <polygon points="0,-24 5,0 0,24 -5,0" fill="#d4af37"/>
+                            <polygon points="-24,0 0,-5 24,0 0,5" fill="#d4af37" opacity="0.65"/>
+                            <text x="0" y="-32" text-anchor="middle" fill="#f3e5ab" font-size="9" font-family="Cinzel">N</text>
+                        </g>
+
+                        <!-- 6 个发光地标容器 -->
+                        <g id="map-landmarks-layer"></g>
+                    </svg>
+                </div>
+
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#ebe1cc]/75 px-1">
+                    <span id="map-lore-log">✦ 秘境迷雾正在散去，请点击任意发光符文开启游历……</span>
+                    <span class="font-cinzel text-[#d4af37]/75">BREADTH & DEPTH TELEMETRY</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 第二幕 · 四圣物魔力灌注 ==================== -->
+        <section id="act-2" class="act-section">
+            <div class="mb-5">
+                <div class="font-cinzel text-xs tracking-[0.28em] text-[#d4af37]">ACT II · TAROT SUIT RELICS</div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#f3e5ab] mt-1 tracking-wider">四圣物魔力灌注</h2>
+                <p class="text-xs sm:text-sm text-[#ebe1cc]/80 mt-1">祭坛上悬浮着 10 颗纯净的「星光魔力结晶」。请凭直觉将它们灌注进象征不同命运法则的四件塔罗圣物中。</p>
+            </div>
+
+            <div class="tarot-panel rounded-2xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-[#5d2a5c]/40 border border-[#d4af37]/50 flex items-center justify-center text-2xl">✨</div>
+                    <div>
+                        <div class="text-xs text-[#d4af37]/85">待灌注星光魔力结晶</div>
+                        <div class="text-xl font-bold text-[#f3e5ab] font-cinzel">
+                            <span id="mana-left">10</span> <span class="text-sm font-normal text-[#ebe1cc]/60">/ 10 颗</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="mana-drops-bar" class="flex items-center gap-1.5 sm:gap-2"></div>
+            </div>
+
+            <div id="relics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"></div>
+
+            <div class="flex justify-end">
+                <button id="btn-to-act3" onclick="goToAct3()" disabled class="btn-gold px-8 py-3.5 rounded-xl font-bold tracking-widest">
+                    步入炼金天平殿堂 →
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 第三幕 · 炼金天平与 3D 塔罗抉择 ==================== -->
+        <section id="act-3" class="act-section">
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+                <div>
+                    <div class="font-cinzel text-xs tracking-[0.28em] text-[#d4af37]">ACT III · ALCHEMICAL SCALE</div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#f3e5ab] mt-1 tracking-wider" id="dilemma-title">迷雾航船的抉择</h2>
+                </div>
+                <div class="font-cinzel text-xs px-3 py-1 rounded-full border border-[#d4af37]/40 text-[#f3e5ab] bg-[#151026]/80">
+                    TRIAL <span id="dilemma-index">1</span> / 3
+                </div>
+            </div>
+
+            <div class="tarot-panel rounded-2xl p-5 sm:p-8">
+                <!-- 动态炼金天平 SVG -->
+                <div class="w-full max-w-sm mx-auto mb-3">
+                    <svg viewBox="0 0 400 155" class="w-full h-auto overflow-visible">
+                        <defs>
+                            <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#9a721c"/>
+                                <stop offset="50%" stop-color="#f3e5ab"/>
+                                <stop offset="100%" stop-color="#9a721c"/>
+                            </linearGradient>
+                            <linearGradient id="beamGrad" gradientUnits="userSpaceOnUse" x1="72" y1="62" x2="328" y2="62">
+                                <stop offset="0%" stop-color="#9a721c"/>
+                                <stop offset="50%" stop-color="#f3e5ab"/>
+                                <stop offset="100%" stop-color="#9a721c"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M 150 146 L 250 146 L 230 132 L 170 132 Z" fill="url(#brassGrad)" opacity="0.85"/>
+                        <rect x="196" y="45" width="8" height="90" rx="3" fill="url(#brassGrad)"/>
+                        <polygon points="200,24 209,42 191,42" fill="#d4af37"/>
+
+                        <g id="alchemical-beam">
+                            <rect x="72" y="59.5" width="256" height="5" rx="2.5" fill="url(#beamGrad)"/>
+                            <circle cx="72" cy="62" r="4.5" fill="#f3e5ab"/>
+                            <circle cx="328" cy="62" r="4.5" fill="#f3e5ab"/>
+                        </g>
+                        <circle cx="200" cy="62" r="9" fill="#151026" stroke="#d4af37" stroke-width="2.5"/>
+                        <circle cx="200" cy="62" r="3" fill="#f3e5ab"/>
+
+                        <g id="alchemical-pan-left">
+                            <line x1="72" y1="62" x2="48" y2="108" stroke="rgba(212,175,55,0.6)" stroke-width="1.2"/>
+                            <line x1="72" y1="62" x2="96" y2="108" stroke="rgba(212,175,55,0.6)" stroke-width="1.2"/>
+                            <path d="M 40 108 Q 72 126 104 108 Z" fill="rgba(212,175,55,0.22)" stroke="#d4af37" stroke-width="1.8"/>
+                            <text x="72" y="102" text-anchor="middle" fill="#f3e5ab" font-size="13" font-family="Cinzel">I</text>
+                        </g>
+
+                        <g id="alchemical-pan-right">
+                            <line x1="328" y1="62" x2="304" y2="108" stroke="rgba(212,175,55,0.6)" stroke-width="1.2"/>
+                            <line x1="328" y1="62" x2="352" y2="108" stroke="rgba(212,175,55,0.6)" stroke-width="1.2"/>
+                            <path d="M 296 108 Q 328 126 360 108 Z" fill="rgba(212,175,55,0.22)" stroke="#d4af37" stroke-width="1.8"/>
+                            <text x="328" y="102" text-anchor="middle" fill="#f3e5ab" font-size="13" font-family="Cinzel">II</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <p id="dilemma-desc" class="text-sm sm:text-base text-[#ebe1cc]/90 text-center leading-relaxed max-w-2xl mx-auto mb-7"></p>
+                <div id="dilemma-cards" class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 终章 · 大阿卡纳启示录 ==================== -->
+        <section id="act-4" class="act-section">
+            <div class="text-center mb-6">
+                <div class="font-cinzel text-xs tracking-[0.3em] text-[#d4af37]">FINALE · THE TAROT GRIMOIRE</div>
+                <h2 class="text-2xl sm:text-4xl font-black text-[#f3e5ab] mt-1 tracking-widest">大阿卡纳启示录</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 items-stretch">
+                <!-- 左侧 3D 可翻转本命塔罗牌 -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="tarot-perspective w-full max-w-[300px] h-[440px] cursor-pointer" onclick="flipMainTarotCard()">
+                        <div id="main-tarot-inner" class="tarot-card-inner">
+                            <div class="tarot-face tarot-panel flex flex-col items-center justify-center p-6 text-center border-2 border-[#d4af37]">
+                                <div class="w-32 h-32 mb-5 opacity-90">
+                                    <svg viewBox="0 0 120 120" class="w-full h-full spin-slow">
+                                        <circle cx="60" cy="60" r="52" fill="none" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="4 3"/>
+                                        <polygon points="60,14 98,84 22,84" fill="none" stroke="#f3e5ab" stroke-width="1.2"/>
+                                        <polygon points="60,106 98,36 22,36" fill="none" stroke="#f3e5ab" stroke-width="1.2"/>
+                                        <circle cx="60" cy="60" r="14" fill="rgba(127,36,56,0.55)" stroke="#d4af37" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                                <div class="font-cinzel text-xs tracking-[0.3em] text-[#d4af37] mb-2">MAJOR ARCANA</div>
+                                <div class="text-lg font-bold text-[#f3e5ab] tracking-widest mb-2">点击揭晓本命塔罗</div>
+                                <p class="text-xs text-[#ebe1cc]/70">星象已定，轻触牌面翻转命运</p>
+                            </div>
+
+                            <div class="tarot-face tarot-face-back tarot-panel flex flex-col items-center justify-between p-5 text-center border-2 border-[#d4af37] bg-gradient-to-b from-[#1d1338] via-[#120c24] to-[#0b0814]">
+                                <div class="w-full flex items-center justify-between text-[11px] font-cinzel text-[#d4af37]">
+                                    <span id="tarot-numeral">IX</span>
+                                    <span id="tarot-mbti-badge" class="px-2 py-0.5 rounded bg-[#7f2438]/75 border border-[#d4af37]/50 text-[#f3e5ab] font-bold">INTJ</span>
+                                </div>
+
+                                <div id="tarot-sigil-box" class="w-28 h-28 my-2 flex items-center justify-center"></div>
+
+                                <div>
+                                    <h3 id="tarot-archetype-name" class="text-2xl font-black text-[#f3e5ab] tracking-widest mb-2">星穹隐士</h3>
+                                    <p id="tarot-prophecy" class="text-xs text-[#ebe1cc]/85 leading-relaxed px-1"></p>
+                                </div>
+
+                                <div id="tarot-keywords" class="flex flex-wrap justify-center gap-1.5 mt-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="flip-hint-text" class="text-xs text-[#d4af37]/85 mt-3 animate-pulse">✦ 点击上方塔罗牌，揭晓你的灵魂原型 ✦</div>
+                </div>
+
+                <!-- 右侧：六维星盘雷达图 + 四维能量光谱 -->
+                <div class="lg:col-span-7 tarot-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-base font-bold text-[#f3e5ab] tracking-wider">六维秘境兴趣星盘</h3>
+                            <span class="font-cinzel text-[11px] text-[#d4af37]">ASTRAL RADAR</span>
+                        </div>
+                        <div class="w-full flex justify-center">
+                            <canvas id="astral-radar"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-[#d4af37]/25 pt-4">
+                        <div class="text-xs font-bold text-[#d4af37] tracking-widest mb-3">四维灵魂极性</div>
+                        <div id="mbti-spectrum-bars" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 潜意识星象彩蛋 -->
+            <div class="tarot-panel rounded-2xl p-5 sm:p-6 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-base sm:text-lg font-bold text-[#f3e5ab] tracking-wider">🔮 潜意识行为彩蛋</h3>
+                    <span class="font-cinzel text-[11px] text-[#d4af37]/80">SUBCONSCIOUS TELEMETRY</span>
+                </div>
+                <div id="telemetry-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- 天命职业星轨 -->
+            <div class="tarot-panel rounded-2xl p-5 sm:p-6 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-[#f3e5ab] tracking-wider">🧭 天命职业星轨</h3>
+                        <p class="text-xs text-[#ebe1cc]/70 mt-0.5">奇幻公会头衔与现实世界高契合职业映射</p>
+                    </div>
+                </div>
+                <div id="career-prophecies" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- 同频秘社预览 -->
+            <div class="tarot-panel rounded-2xl p-5 sm:p-6 mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-[#f3e5ab] tracking-wider">🌌 同频秘社 · 旅人回响</h3>
+                        <p class="text-xs text-[#ebe1cc]/70 mt-0.5">与你星盘轨迹相似的旅人，可点击「加入秘社」或「星光共鸣」互动</p>
+                    </div>
+                </div>
+                <div id="guild-fellows" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- 底部重新占卜 -->
+            <div class="text-center">
+                <button onclick="resetSanctuary()" class="btn-arcane px-8 py-3.5 rounded-xl font-bold tracking-widest text-sm inline-flex items-center gap-2 cursor-pointer">
+                    <span>✦ 重新占卜</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 地标奇遇弹窗 Modal -->
+    <div id="lore-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#06040d]/82 backdrop-blur-sm">
+        <div class="tarot-panel rounded-2xl max-w-lg w-full p-6 sm:p-7 relative">
+            <button onclick="closeLoreModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#d4af37]/40 text-[#f3e5ab] hover:bg-[#5d2a5c]/50 flex items-center justify-center text-xs cursor-pointer">✕</button>
+            <div class="flex items-center gap-3 mb-3">
+                <div id="lore-emoji" class="w-12 h-12 rounded-xl bg-[#5d2a5c]/35 border border-[#d4af37]/50 flex items-center justify-center text-2xl"></div>
+                <div>
+                    <h3 id="lore-title" class="text-xl font-bold text-[#f3e5ab] tracking-wider"></h3>
+                    <div id="lore-sub" class="text-xs text-[#d4af37]"></div>
+                </div>
+            </div>
+            <p id="lore-text" class="text-sm text-[#ebe1cc]/90 leading-relaxed mb-5 p-4 rounded-xl bg-[#0b0814]/75 border border-[#d4af37]/25"></p>
+            <div class="text-xs text-[#d4af37]/80 mb-2.5">择一行动（消耗 1 步星尘）：</div>
+            <div id="lore-choices" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. 录音室级 Web Audio API 奇幻竖琴/钢片琴音频引擎
+              - 彻底移除持续振荡器嗡鸣
+              - 3.5s 立体声算法混响 + 2200Hz 柔和低通 + 动态压缩器
+              - 生成式 Am9 -> Fmaj7 -> Dm9 -> Em7 呼吸感琶音乐章
+        ========================================================= */
+        class SanctuaryAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.masterGain = null;
+                this.masterFilter = null;
+                this.compressor = null;
+                this.dryBus = null;
+                this.reverbNode = null;
+                this.reverbSend = null;
+
+                this.sfxEnabled = true;
+                this.ambientEnabled = false;
+                this.masterVolume = 0.72;
+
+                // 生成式乐章调度器与柔和夜风节点
+                this.ambientTimer = null;
+                this.chordStep = 0;
+                this.breezeNodes = null;
+
+                // 华丽奇幻和弦进行 (Am9 -> Fmaj7 -> Dm9 -> Em7，中高音区空灵排列)
+                this.chords = [
+                    [220.00, 261.63, 329.63, 392.00, 493.88, 659.25], // Am9 (A3, C4, E4, G4, B4, E5)
+                    [174.61, 220.00, 261.63, 329.63, 440.00, 523.25], // Fmaj7 (F3, A3, C4, E4, A4, C5)
+                    [146.83, 220.00, 261.63, 329.63, 392.00, 587.33], // Dm9 (D3, A3, C4, E4, G4, D5)
+                    [164.81, 246.94, 293.66, 392.00, 493.88, 659.25]  // Em7 (E3, B3, D4, G4, B4, E5)
+                ];
+
+                // 6 大秘境专属五声竖琴和弦
+                this.zoneChords = [
+                    [329.63, 440.00, 587.33, 659.25], // 星辉古塔
+                    [293.66, 392.00, 493.88, 587.33], // 炼金工坊
+                    [261.63, 329.63, 392.00, 523.25], // 密语酒馆
+                    [220.00, 329.63, 440.00, 659.25], // 幽蓝秘林
+                    [246.94, 329.63, 493.88, 587.33], // 遗忘书库
+                    [349.23, 440.00, 523.25, 659.25]  // 翡翠剧场
+                ];
+            }
+
+            ensureContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+
+                    // 主输出链路：Dry + Reverb -> 2200Hz Lowpass -> Soft Compressor -> MasterGain -> Destination
+                    this.masterFilter = this.ctx.createBiquadFilter();
+                    this.masterFilter.type = 'lowpass';
+                    this.masterFilter.frequency.value = 2200;
+                    this.masterFilter.Q.value = 0.65;
+
+                    this.compressor = this.ctx.createDynamicsCompressor();
+                    this.compressor.threshold.value = -18;
+                    this.compressor.knee.value = 24;
+                    this.compressor.ratio.value = 3;
+                    this.compressor.attack.value = 0.01;
+                    this.compressor.release.value = 0.25;
+
+                    this.masterGain = this.ctx.createGain();
+                    this.masterGain.gain.value = this.masterVolume;
+
+                    this.dryBus = this.ctx.createGain();
+                    this.dryBus.gain.value = 0.72;
+
+                    this.reverbNode = this.ctx.createConvolver();
+                    this.reverbNode.buffer = this.createLushReverbIR(3.5, 3.0);
+
+                    this.reverbSend = this.ctx.createGain();
+                    this.reverbSend.gain.value = 0.65;
+
+                    this.dryBus.connect(this.masterFilter);
+                    this.reverbSend.connect(this.reverbNode);
+                    this.reverbNode.connect(this.masterFilter);
+
+                    this.masterFilter.connect(this.compressor);
+                    this.compressor.connect(this.masterGain);
+                    this.masterGain.connect(this.ctx.destination);
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            // 生成 3.5 秒平滑指数衰减的立体声混响脉冲响应
+            createLushReverbIR(durationSec = 3.5, decayPower = 3.0) {
+                const rate = this.ctx.sampleRate;
+                const length = Math.floor(rate * durationSec);
+                const impulse = this.ctx.createBuffer(2, length, rate);
+
+                for (let ch = 0; ch < 2; ch++) {
+                    const data = impulse.getChannelData(ch);
+                    let prev = 0;
+                    for (let i = 0; i < length; i++) {
+                        const env = Math.pow(1 - i / length, decayPower);
+                        // 一阶低通平滑白噪声，使混响尾音如丝绒般温润无金属刺耳感
+                        const white = Math.random() * 2 - 1;
+                        prev = prev * 0.65 + white * 0.35;
+                        data[i] = prev * env;
+                    }
+                }
+                return impulse;
+            }
+
+            setVolume(val0to1) {
+                this.masterVolume = Math.max(0, Math.min(1, val0to1));
+                if (this.masterGain && this.ctx) {
+                    this.masterGain.gain.setTargetAtTime(this.masterVolume, this.ctx.currentTime, 0.05);
+                }
+            }
+
+            // 核心发声单元：温润竖琴/钢片琴音符（三角波 + 柔美正弦泛音，25ms 柔起音，长尾混响）
+            playPluckNote(freq, startTime, {
+                gain = 0.11,
+                attack = 0.025,
+                release = 3.2,
+                reverbAmount = 0.85,
+                bright = 0.35
+            } = {}) {
+                if (!this.ctx) return;
+                const now = startTime || this.ctx.currentTime;
+
+                const noteGain = this.ctx.createGain();
+                noteGain.gain.setValueAtTime(0.0001, now);
+                noteGain.gain.linearRampToValueAtTime(gain, now + attack);
+                noteGain.gain.exponentialRampToValueAtTime(0.0001, now + attack + release);
+
+                // 基音：温暖三角波
+                const osc1 = this.ctx.createOscillator();
+                osc1.type = 'triangle';
+                osc1.frequency.setValueAtTime(freq, now);
+
+                // 泛音：高八度轻柔正弦波（增添钢片琴水晶光泽）
+                const osc2 = this.ctx.createOscillator();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(freq * 2, now);
+                const harmGain = this.ctx.createGain();
+                harmGain.gain.setValueAtTime(bright, now);
+                harmGain.gain.exponentialRampToValueAtTime(0.01, now + Math.min(1.0, release * 0.4));
+
+                osc1.connect(noteGain);
+                osc2.connect(harmGain);
+                harmGain.connect(noteGain);
+
+                // 干湿声分离路由
+                const drySend = this.ctx.createGain();
+                drySend.gain.value = 1 - reverbAmount * 0.45;
+                const wetSend = this.ctx.createGain();
+                wetSend.gain.value = reverbAmount;
+
+                noteGain.connect(drySend);
+                noteGain.connect(wetSend);
+                drySend.connect(this.dryBus);
+                wetSend.connect(this.reverbSend);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + attack + release + 0.08);
+                osc2.stop(now + attack + release + 0.08);
+            }
+
+            // 极轻微丝绒夜风（粉红噪声过 320Hz 低通 + 0.08Hz 极慢 LFO 呼吸，无任何嗡鸣）
+            startVelvetBreeze() {
+                if (this.breezeNodes) return;
+                const rate = this.ctx.sampleRate;
+                const bufLen = rate * 4;
+                const buffer = this.ctx.createBuffer(1, bufLen, rate);
+                const out = buffer.getChannelData(0);
+
+                // Paul Kellet 粉红噪声算法
+                let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                for (let i = 0; i < bufLen; i++) {
+                    const white = Math.random() * 2 - 1;
+                    b0 = 0.99886 * b0 + white * 0.0555179;
+                    b1 = 0.99332 * b1 + white * 0.0750759;
+                    b2 = 0.96900 * b2 + white * 0.1538520;
+                    b3 = 0.86650 * b3 + white * 0.3104856;
+                    b4 = 0.55000 * b4 + white * 0.5329522;
+                    b5 = -0.7616 * b5 - white * 0.0168980;
+                    out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+                    b6 = white * 0.115926;
+                }
+
+                const src = this.ctx.createBufferSource();
+                src.buffer = buffer;
+                src.loop = true;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 320;
+
+                const breezeGain = this.ctx.createGain();
+                breezeGain.gain.value = 0.015;
+
+                // 0.08Hz 缓慢呼吸起伏
+                const lfo = this.ctx.createOscillator();
+                lfo.type = 'sine';
+                lfo.frequency.value = 0.08;
+                const lfoDepth = this.ctx.createGain();
+                lfoDepth.gain.value = 0.006;
+
+                lfo.connect(lfoDepth);
+                lfoDepth.connect(breezeGain.gain);
+
+                src.connect(filter);
+                filter.connect(breezeGain);
+                breezeGain.connect(this.dryBus);
+
+                src.start();
+                lfo.start();
+                this.breezeNodes = { src, lfo, breezeGain };
+            }
+
+            stopVelvetBreeze() {
+                if (!this.breezeNodes) return;
+                const now = this.ctx.currentTime;
+                const { src, lfo, breezeGain } = this.breezeNodes;
+                breezeGain.gain.setTargetAtTime(0.0001, now, 0.3);
+                setTimeout(() => {
+                    try { src.stop(); lfo.stop(); } catch (e) {}
+                }, 700);
+                this.breezeNodes = null;
+            }
+
+            // 开启/关闭「秘境乐章」（稀疏、空灵的生成式竖琴与钢片琴琶音）
+            toggleAmbient() {
+                this.ensureContext();
+                if (!this.ambientEnabled) {
+                    this.ambientEnabled = true;
+                    this.startVelvetBreeze();
+                    this.scheduleNextAmbientPhrase();
+                } else {
+                    this.ambientEnabled = false;
+                    if (this.ambientTimer) {
+                        clearTimeout(this.ambientTimer);
+                        this.ambientTimer = null;
+                    }
+                    this.stopVelvetBreeze();
+                }
+                return this.ambientEnabled;
+            }
+
+            scheduleNextAmbientPhrase() {
+                if (!this.ambientEnabled) return;
+                const now = this.ctx.currentTime;
+                const chord = this.chords[this.chordStep % this.chords.length];
+
+                // 每次轻柔拨动 1~2 个和弦内音，呼吸感十足
+                const idx1 = Math.floor(Math.random() * chord.length);
+                this.playPluckNote(chord[idx1], now + 0.05, {
+                    gain: 0.085,
+                    attack: 0.028,
+                    release: 3.4,
+                    reverbAmount: 0.92,
+                    bright: 0.32
+                });
+
+                if (Math.random() > 0.38) {
+                    const idx2 = (idx1 + 2) % chord.length;
+                    this.playPluckNote(chord[idx2], now + 0.42 + Math.random() * 0.35, {
+                        gain: 0.062,
+                        attack: 0.03,
+                        release: 3.2,
+                        reverbAmount: 0.95,
+                        bright: 0.42
+                    });
+                }
+
+                // 每 2~3 次推进一个和弦
+                if (Math.random() > 0.45) {
+                    this.chordStep = (this.chordStep + 1) % this.chords.length;
+                }
+
+                const nextMs = 1800 + Math.random() * 2000; // 1.8s ~ 3.8s 稀疏呼吸间隔
+                this.ambientTimer = setTimeout(() => this.scheduleNextAmbientPhrase(), nextMs);
+            }
+
+            /* ---------- 升级版全套音乐化互动 SFX ---------- */
+
+            // 1. UI 点击：精致轻柔的竖琴拨弦/水晶微响
+            playClick() {
+                if (!this.sfxEnabled) return;
+                this.ensureContext();
+                this.playPluckNote(783.99, this.ctx.currentTime, {
+                    gain: 0.075,
+                    attack: 0.012,
+                    release: 0.65,
+                    reverbAmount: 0.72,
+                    bright: 0.45
+                });
+            }
+
+            // 2. 星图地标探索：6 大秘境专属五声竖琴扫弦
+            playZoneExplore(zoneIdx = 0) {
+                if (!this.sfxEnabled) return;
+                this.ensureContext();
+                const notes = this.zoneChords[zoneIdx % this.zoneChords.length];
+                const now = this.ctx.currentTime;
+                notes.forEach((f, i) => {
+                    this.playPluckNote(f, now + i * 0.075, {
+                        gain: 0.095 - i * 0.01,
+                        attack: 0.02,
+                        release: 2.2,
+                        reverbAmount: 0.88,
+                        bright: 0.38
+                    });
+                });
+            }
+
+            // 3. 圣物魔力灌注：清脆灵动的上升/下降钢片琴水滴音
+            playManaDrop(level = 1, isAdd = true) {
+                if (!this.sfxEnabled) return;
+                this.ensureContext();
+                // A 小调五声音阶上行
+                const scale = [440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98];
+                const idx = Math.max(0, Math.min(scale.length - 1, level - 1));
+                const freq = isAdd ? scale[idx] : scale[Math.max(0, idx)] * 0.89;
+                this.playPluckNote(freq, this.ctx.currentTime, {
+                    gain: 0.09,
+                    attack: 0.015,
+                    release: 1.35,
+                    reverbAmount: 0.82,
+                    bright: 0.52
+                });
+            }
+
+            // 4. 炼金天平倾斜：深沉温润的木质竖琴低音 + 轻柔黄铜泛音
+            playScaleTilt(side = 'left') {
+                if (!this.sfxEnabled) return;
+                this.ensureContext();
+                const now = this.ctx.currentTime;
+                const bass = side === 'left' ? 146.83 : 164.81; // D3 / E3
+                this.playPluckNote(bass, now, {
+                    gain: 0.14,
+                    attack: 0.025,
+                    release: 2.1,
+                    reverbAmount: 0.78,
+                    bright: 0.18
+                });
+                // 轻柔黄铜高音微光
+                this.playPluckNote(bass * 4, now + 0.06, {
+                    gain: 0.045,
+                    attack: 0.03,
+                    release: 1.5,
+                    reverbAmount: 0.9,
+                    bright: 0.5
+                });
+            }
+
+            // 5. 塔罗翻牌与大阿卡纳揭晓：华丽 Am9 / Cmaj9 魔法竖琴滑音琶音
+            playTarotReveal() {
+                if (!this.sfxEnabled) return;
+                this.ensureContext();
+                const now = this.ctx.currentTime;
+                // A3, C4, E4, G4, B4, D5, E5, G5, C6
+                const gliss = [220.00, 261.63, 329.63, 392.00, 493.88, 587.33, 659.25, 783.99, 1046.50];
+                gliss.forEach((f, i) => {
+                    this.playPluckNote(f, now + i * 0.068, {
+                        gain: 0.092,
+                        attack: 0.02,
+                        release: 3.1,
+                        reverbAmount: 0.92,
+                        bright: 0.42
+                    });
+                });
+            }
+        }
+
+        const audio = new SanctuaryAudioEngine();
+
+        function toggleSFX() {
+            audio.sfxEnabled = !audio.sfxEnabled;
+            const btn = document.getElementById('btn-sfx-toggle');
+            document.getElementById('sfx-icon').textContent = audio.sfxEnabled ? '🔊' : '🔇';
+            btn.classList.toggle('is-active', audio.sfxEnabled);
+            if (audio.sfxEnabled) audio.playClick();
+            showToast(audio.sfxEnabled ? '✦ 互动音效已开启' : '互动音效已静音');
+        }
+
+        function toggleAmbientUI() {
+            const on = audio.toggleAmbient();
+            const btn = document.getElementById('btn-ambient-toggle');
+            document.getElementById('ambient-icon').textContent = on ? '✨' : '🎵';
+            btn.classList.toggle('is-active', on);
+            showToast(on ? '✦ 秘境竖琴乐章已缓缓响起' : '秘境乐章已静默');
+        }
+
+        function updateMasterVolume(val) {
+            audio.setVolume(Number(val) / 100);
+        }
+
+        /* =========================================================
+           2. 秘境核心数据：6大秘境地标、4圣物、3场抉择、16型大阿卡纳
+        ========================================================= */
+        const LANDMARKS = [
+            {
+                id: 'tower', idx: 0, name: '星辉古塔', tag: '奥术洞察 · I/N', emoji: '🗼', x: 245, y: 190,
+                first: {
+                    text: '高耸的黑曜石古塔直入星云，塔顶悬浮着一枚缓慢旋转的星辰仪，记录着宇宙万物隐秘的运行规律。',
+                    choices: [
+                        { label: '独自留在观星台，推演星辰仪背后的深层法则', fx: { I: 14, N: 12, T: 8, logic: 18 }, msg: '星辉为你停驻，逻辑之光点亮塔顶 ✦' },
+                        { label: '与守塔星官探讨未来百年的星象演变', fx: { E: 10, N: 12, humanities: 14, logic: 10 }, msg: '跨越星海的思辨在塔顶回荡 🔭' }
+                    ]
+                },
+                deep: {
+                    text: '【深度冥想】你再次登上星辉古塔最顶层，整个宇宙仿佛化作精密而壮丽的几何诗篇。',
+                    choices: [
+                        { label: '将星界真理铭刻进自己的秘术手札', fx: { I: 16, N: 14, T: 10, logic: 20 }, msg: '你在星穹洞察之路上更深一步 🔮' }
+                    ]
+                }
+            },
+            {
+                id: 'workshop', idx: 1, name: '炼金工坊', tag: '锻造秩序 · S/T', emoji: '⚗️', x: 450, y: 135,
+                first: {
+                    text: '炉火温暖的炼金工坊内摆满精密黄铜齿轮与水晶蒸馏器，一张残缺的秘银合金配方正静静躺在工作台上。',
+                    choices: [
+                        { label: '亲手校准仪器刻度，按严谨步骤完成秘银锻造', fx: { I: 10, S: 14, T: 12, J: 8, logic: 16, business: 8 }, msg: '严谨的工艺让秘银泛起温润金光 ⚙️' },
+                        { label: '打破传统配方限制，尝试加入稀有星尘做大胆实验', fx: { N: 10, P: 12, T: 8, logic: 14, art: 10 }, msg: '意想不到的星光反应照亮了工坊 ✨' }
+                    ]
+                },
+                deep: {
+                    text: '【深度冥想】你沉浸在齿轮咬合与元素提纯的节律中，体会到亲手将构想化作现实造物的极致掌控感。',
+                    choices: [
+                        { label: '锻造一枚属于自己的镀金星盘徽章', fx: { S: 14, T: 12, J: 10, logic: 18, business: 10 }, msg: '匠心与秩序在你指尖凝结 🪙' }
+                    ]
+                }
+            },
+            {
+                id: 'tavern', idx: 2, name: '密语酒馆', tag: '圣殿社交 · E/F', emoji: '🎻', x: 655, y: 190,
+                first: {
+                    text: '暖黄的壁炉旁，来自七大王国的旅人正举杯畅谈。吟游诗人微笑着向你递来一把共鸣鲁特琴。',
+                    choices: [
+                        { label: '欣然接过琴弦，与素昧平生的旅人即兴合奏一曲', fx: { E: 16, F: 10, P: 8, social: 18, art: 12 }, msg: '酒馆爆发出热烈的欢呼与掌声 🎻' },
+                        { label: '坐在炉火边倾听各方商队与冒险者的传奇情报', fx: { E: 14, S: 8, business: 14, social: 16 }, msg: '炽热的羁绊在杯盏间悄然生长 🍻' }
+                    ]
+                },
+                deep: {
+                    text: '【深度冥想】午夜酒馆归于微醺，你成为众人围坐倾诉的灵魂中心，每个人的故事都在你眼中闪光。',
+                    choices: [
+                        { label: '举杯致敬所有孤独却炽热的灵魂', fx: { E: 16, F: 14, social: 22 }, msg: '你点亮了今夜最温暖的篝火 ✨' }
+                    ]
+                }
+            },
+            {
+                id: 'forest', idx: 3, name: '幽蓝秘林', tag: '自然共鸣 · I/F', emoji: '🌿', x: 240, y: 340,
+                first: {
+                    text: '银月洒落在泛着幽蓝微光的古树苔藓上，一只受惊的星鹿正静静注视着你，林间夜风宛如低语。',
+                    choices: [
+                        { label: '放慢呼吸静坐石阶，用心灵轻声安抚星鹿的恐惧', fx: { I: 14, F: 16, nature: 22 }, msg: '星鹿轻轻低头，用鹿角触碰了你的掌心 🦌' },
+                        { label: '沿着荧光溪流独自漫步，感受草木生息与四季流转', fx: { I: 12, S: 10, P: 8, nature: 18, art: 8 }, msg: '森林的宁静洗涤了尘世的喧嚣 🌿' }
+                    ]
+                },
+                deep: {
+                    text: '【深度冥想】你闭目倚靠在世界树下，听见了叶片舒展与星河流淌的同频律动。',
+                    choices: [
+                        { label: '将这份温柔的治愈之力收入心底', fx: { I: 14, F: 14, nature: 22 }, msg: '自然之灵赐予你永恒的宁静 🍃' }
+                    ]
+                }
+            },
+            {
+                id: 'library', idx: 4, name: '遗忘书库', tag: '秘史人文 · I/N', emoji: '📜', x: 665, y: 340,
+                first: {
+                    text: '绵延至穹顶的悬浮羊皮卷轴散发着松木与星尘气息。一本无名古籍在你经过时自行翻开。',
+                    choices: [
+                        { label: '沉浸其中，追寻失落王朝兴衰背后的隐喻与人性', fx: { I: 14, N: 14, humanities: 22 }, msg: '古老的记忆化作星光涌入识海 📜' },
+                        { label: '整理散落的残卷，为它们编纂严谨的年代目录', fx: { I: 12, J: 14, S: 8, humanities: 14, business: 10 }, msg: '失落的秩序在你的指尖重归完整 🕯️' }
+                    ]
+                },
+                deep: {
+                    text: '【深度冥想】你在书库最深处的镜厅中与古贤对话，洞察了文明与时间交织的永恒奥秘。',
+                    choices: [
+                        { label: '以羽毛笔记下超越时代的哲思箴言', fx: { I: 15, N: 15, humanities: 22 }, msg: '秘史的微光为你加冕 ✦' }
+                    ]
+                }
+            },
+            {
+                id: 'theater', idx: 5, name: '翡翠剧场', tag: '吟游艺术 · E/Art', emoji: '🎭', x: 450, y: 390,
+                first: {
+                    text: '翡翠丝绒帷幕缓缓拉开，星光聚光灯照亮空无一人的圆形舞台，台边摆放着华丽的镀金面具。',
+                    choices: [
+                        { label: '戴上面具步入光束中央，即兴演绎一段震撼人心的独白', fx: { E: 15, N: 10, F: 8, art: 22 }, msg: '星光化作掌声，舞台因你而生动 🎭' },
+                        { label: '坐在观众席暗处，构思一场融合光影与诗篇的奇幻大戏', fx: { I: 10, N: 14, P: 8, art: 18, humanities: 10 }, msg: '绝美的美学构想在你脑海中成型 🌙' }
+                    ]
+                },
+                deep: {
+                    text: '【深度冥想】穹顶星幕为你降下漫天金雨，你领悟到表达与创造本身就是对抗虚无的魔法。',
+                    choices: [
+                        { label: '在命运剧本上写下属于自己的华彩乐章', fx: { N: 14, F: 10, art: 22 }, msg: '灵感缪斯轻吻了你的额头 ✦' }
+                    ]
+                }
+            }
+        ];
+
+        const RELICS = [
+            { id: 'wands', name: '权杖 · 行动创造', en: 'SUIT OF WANDS', emoji: '🪄', desc: '炽热的行动力、即兴灵感、无畏探索与变革火花。', fx: { P: 5.5, N: 4, E: 2.5, social: 2.5, art: 2 } },
+            { id: 'cups', name: '圣杯 · 共情美学', en: 'SUIT OF CUPS', emoji: '🏆', desc: '盛满共情、直觉远见、诗意审美与灵魂联结。', fx: { F: 5.5, N: 4.5, art: 2.5, nature: 2.5, humanities: 2 } },
+            { id: 'swords', name: '宝剑 · 逻辑真理', en: 'SUIT OF SWORDS', emoji: '⚔️', desc: '斩断迷雾的理性锋芒、逻辑推演与严密思辨。', fx: { T: 5.5, J: 4, logic: 4 } },
+            { id: 'pentacles', name: '星币 · 秩序构建', en: 'SUIT OF PENTACLES', emoji: '🪙', desc: '脚踏实地的匠心工艺、务实筹划与丰盛创造。', fx: { S: 5.5, J: 4.5, business: 4 } }
+        ];
+
+        const DILEMMAS = [
+            {
+                title: '迷雾航船的抉择',
+                desc: '星海航船驶入百年一遇的「极光迷雾」，按原定航线直行可采集稀世星尘，但一位船员因幽闭恐惧恳求立刻返航。天平两端，你会将筹码置于何处？',
+                left: {
+                    numeral: 'I · 理性之锚', title: '坚守星尘使命', emoji: '⚓',
+                    text: '以大局与既定航线为重，迅速稳定船舱秩序，穿过迷雾完成采集后再妥善安抚船员。',
+                    fx: { T: 18, J: 10, logic: 8 }
+                },
+                right: {
+                    numeral: 'II · 慈悲之灯', title: '守护同行之人', emoji: '🕯️',
+                    text: '再珍贵的奇观也不及伙伴的安危，立刻减速停泊在安全星港，优先陪伴船员走出阴霾。',
+                    fx: { F: 18, P: 6, social: 8, nature: 6 }
+                }
+            },
+            {
+                title: '古龙遗迹的宝藏',
+                desc: '你在古龙遗迹深处发现两件秘宝：一件是刻满精密星图、能确保未来十年稳健富足的「法则石板」；另一件是形态不定、可能开启未知新世界的「混沌星核」。',
+                left: {
+                    numeral: 'III · 秩序石板', title: '握住确定法则', emoji: '📐',
+                    text: '选择看得见摸得着的精密法则，用稳扎稳打的积累构筑牢不可破的现实根基。',
+                    fx: { S: 18, J: 12, business: 10 }
+                },
+                right: {
+                    numeral: 'IV · 混沌星核', title: '拥抱未知奇点', emoji: '🌌',
+                    text: '赌上未知的可能性，哪怕前路充满变数，也要亲眼见证超越想象的新世界诞生。',
+                    fx: { N: 18, P: 12, art: 8, humanities: 6 }
+                }
+            },
+            {
+                title: '王城庆典的突发危机',
+                desc: '盛大的星辉庆典开场前夕，主祭坛的魔法烟火突然失灵。面对焦急的宾客与混乱的后台，你的第一直觉是？',
+                left: {
+                    numeral: 'V · 铁律统御', title: '立即启动备用预案', emoji: '📜',
+                    text: '冷静接管指挥权，按清晰步骤逐一排查故障节点，严格把控每一分钟的补救流程。',
+                    fx: { J: 18, T: 10, S: 6, business: 8 }
+                },
+                right: {
+                    numeral: 'VI · 破局灵感', title: '将意外化作即兴奇观', emoji: '✨',
+                    text: '顺势熄灭全场灯火，号召宾客共同举起星光提灯，把突发意外变成一场独一无二的浪漫仪式。',
+                    fx: { P: 18, F: 8, N: 8, art: 10, social: 8 }
+                }
+            }
+        ];
+
+        const TAROT_ARCHETYPES = {
+            INTJ: { num: 'IX · THE HERMIT', name: '星穹隐士', prophecy: '你手提真理之灯独行于星海高处，洞察万物背后的精密法则，以深邃远见构筑属于自己的宏大秩序。', tags: ['战略远见', '独立深潜', '法则构建'], sigil: 'M60 18 L68 52 L102 60 L68 68 L60 102 L52 68 L18 60 L52 52 Z' },
+            INTP: { num: 'I · THE MAGICIAN', name: '奥术魔术师', prophecy: '你的心智是一座永不熄灭的逻辑熔炉，热衷拆解世界底层代码，在纯粹的智识探索中提炼真理黄金。', tags: ['底层逻辑', '好奇先锋', '真理炼金'], sigil: 'M60 20 L95 85 L25 85 Z M60 98 L95 33 L25 33 Z' },
+            ENTJ: { num: 'IV · THE EMPEROR', name: '铁冠皇帝', prophecy: '天生具备统御星海的决断力与全局视野，善于在混沌中劈开航道，将宏伟蓝图化作坚不可摧的现实。', tags: ['全局统御', '高效决断', '王者格局'], sigil: 'M25 85 L35 35 L60 55 L85 35 L95 85 Z' },
+            ENTP: { num: 'X · WHEEL OF FORTUNE', name: '命运弄潮者', prophecy: '思维如雷电般跨越边界，热爱在辩论与跨界碰撞中点燃新奇火花，永远比时代快半步看见未来。', tags: ['跨界破壁', '思维风暴', '无限可能'], sigil: 'M60 15 A45 45 0 1 0 60 105 A45 45 0 1 0 60 15 M30 60 L90 60 M60 30 L60 90' },
+            INFJ: { num: 'II · HIGH PRIESTESS', name: '秘境女祭司', prophecy: '静立于显意识与潜意识的帷幕之间，兼具深邃直觉与温柔共情，总能一眼看穿他人灵魂深处的微光。', tags: ['灵魂洞察', '理想微光', '静水深流'], sigil: 'M72 22 A38 38 0 1 0 72 98 A28 28 0 1 1 72 22 Z' },
+            INFP: { num: 'XVII · THE STAR', name: '星海织梦者', prophecy: '内心藏着一座永不枯竭的诗意宇宙，忠于灵魂深处的审美与价值，用温柔而坚定的表达治愈世界。', tags: ['精神丰盈', '诗意灵魂', '忠于本心'], sigil: 'M60 16 L70 46 L102 46 L76 66 L86 98 L60 78 L34 98 L44 66 L18 46 L50 46 Z' },
+            ENFJ: { num: 'XIX · THE SUN', name: '圣殿太阳', prophecy: '自带温暖而耀眼的感染力，天生懂得唤醒他人的内在光芒，是无数旅人在黑夜中信赖的精神灯塔。', tags: ['温暖赋能', '灵魂凝聚', '天生导师'], sigil: 'M60 34 A26 26 0 1 0 60 86 A26 26 0 1 0 60 34 M60 12 L60 26 M60 94 L60 108 M12 60 L26 60 M94 60 L108 60' },
+            ENFP: { num: '0 · THE FOOL', name: '逐星愚者', prophecy: '怀揣赤子般的炽热与无畏，不愿被既定轨道束缚，总能在自由探索与奇思妙想中点亮崭新的星系。', tags: ['自由灵魂', '灵感迸发', '多元探索'], sigil: 'M60 20 C85 20 95 55 60 100 C25 55 35 20 60 20 Z' },
+            ISTJ: { num: 'V · THE HIEROPHANT', name: '古殿教皇', prophecy: '沉稳如磐石、严谨如星轨，信守每一份承诺，擅长以扎实的方法论将复杂宏愿稳步落地为永恒基业。', tags: ['严谨务实', '稳健基石', '秩序守护'], sigil: 'M30 25 L90 25 L90 95 L30 95 Z M45 45 L75 45 L75 75 L45 75 Z' },
+            ISFJ: { num: 'III · THE EMPRESS', name: '秘林皇后', prophecy: '温和细腻且怀揣默默守护的力量，总能留意到被喧嚣忽略的细微之处，以切实的善意滋养身边万物。', tags: ['细致入微', '温柔守护', '可靠港湾'], sigil: 'M60 24 C80 24 92 42 92 60 C92 82 60 100 60 100 C60 100 28 82 28 60 C28 42 40 24 60 24 Z' },
+            ESTJ: { num: 'VII · THE CHARIOT', name: '金甲战车', prophecy: '行动力与条理性兼具的开拓者，面对风浪从不退缩，善于制定清晰标准并率领团队高效抵达胜利彼岸。', tags: ['铁腕执行', '清晰高效', '开拓领军'], sigil: 'M60 18 L96 86 L24 86 Z M60 40 L78 74 L42 74 Z' },
+            ESFJ: { num: 'VI · THE LOVERS', name: '誓约恋人', prophecy: '热忱真诚的联结大师，善于在人群中编织温暖和谐的羁绊，在彼此成就与共鸣中收获最大的丰盈。', tags: ['温暖联结', '高情商', '和谐担当'], sigil: 'M35 28 L85 28 L72 68 L48 68 Z M60 68 L60 92 M42 92 L78 92' },
+            ISTP: { num: 'XI · JUSTICE', name: '秘银正义', prophecy: '冷静敏锐的实战派大师，崇尚极简与硬核技艺，总能在最棘手的危机瞬间亲手拆解难题、一剑破局。', tags: ['硬核实战', '冷静破局', '自由匠心'], sigil: 'M60 16 L66 78 L60 104 L54 78 Z M38 72 L82 72' },
+            ISFP: { num: 'XIV · TEMPERANCE', name: '微光节制', prophecy: '对色彩、自然与当下瞬间怀有极高敏感度，不爱被教条捆绑，以克制而惊艳的独特美学点缀世界。', tags: ['感官美学', '随性治愈', '灵动诗意'], sigil: 'M60 22 L88 60 L60 98 L32 60 Z' },
+            ESTP: { num: 'VIII · STRENGTH', name: '烈焰力量', prophecy: '精力充沛、反应如风的冒险家，热爱在真实博弈中即兴破局，总能以超强行动力抓住转瞬即逝的战机。', tags: ['即兴破局', '无畏冒险', '行动巅峰'], sigil: 'M60 16 L84 54 L68 54 L88 98 L36 60 L54 60 Z' },
+            ESFP: { num: 'XXI · THE WORLD', name: '星辉世界', prophecy: '天生的生活美学体验官，热情明朗且极具舞台魅力，能把平凡日常化作一场充满欢笑与奇迹的盛大庆典。', tags: ['光芒四射', '体验至上', '灵魂感染力'], sigil: 'M60 20 A40 40 0 1 0 60 100 A40 40 0 1 0 60 20 M60 36 L76 60 L60 84 L44 60 Z' }
+        };
+
+        const CAREERS = [
+            { guild: '星图架构师', modern: 'AI 产品经理 / 交互系统设计师', dims: ['N', 'T', 'logic', 'business'], desc: '将抽象洞察与逻辑架构融为一体，打造引领时代的智能产品。' },
+            { guild: '幻境造物主', modern: '独立游戏制作人 / 叙事策划', dims: ['N', 'P', 'art', 'humanities'], desc: '用奇幻世界观、美学表达与交互机制，编织令人沉醉的梦境。' },
+            { guild: '秘银工程师', modern: '全栈研发 / 智能硬件架构师', dims: ['I', 'T', 'S', 'logic'], desc: '享受亲手构建精密系统的掌控感，以硬核技术落地真实价值。' },
+            { guild: '黄金大商贾', modern: '商业战略顾问 / 投资分析师', dims: ['E', 'T', 'J', 'business'], desc: '敏锐捕捉价值流动与全局趋势，在复杂博弈中做出高胜率决策。' },
+            { guild: '圣殿共鸣者', modern: '心理咨询师 / 组织发展专家', dims: ['F', 'I', 'social', 'nature'], desc: '以深层共情与倾听天赋，陪伴个体与团队跨越迷茫、实现成长。' },
+            { guild: '星辉策展人', modern: '品牌创意总监 / 社区运营操盘手', dims: ['E', 'F', 'P', 'art', 'social'], desc: '天生擅长凝聚同频灵魂，把创意与情感化作有生命力的文化场域。' },
+            { guild: '秘史编纂官', modern: '文化内容主理人 / 认知研究员', dims: ['I', 'N', 'humanities', 'logic'], desc: '在海量信息与人文脉络中抽丝剥茧，产出直击人心的深度洞察。' },
+            { guild: '秘林疗愈师', modern: '空间美学设计师 / 自然疗愈主理人', dims: ['S', 'F', 'nature', 'art'], desc: '将自然节律与感官美学结合，为现代人打造安放身心的静谧栖息地。' }
+        ];
+
+        /* =========================================================
+           3. 全局状态与潜意识行为埋点
+        ========================================================= */
+        let State = {};
+
+        function initState() {
+            State = {
+                act: 0,
+                stepsLeft: 6,
+                scores: { E: 50, I: 50, S: 50, N: 50, T: 50, F: 50, J: 50, P: 50 },
+                interests: { logic: 16, art: 16, nature: 16, humanities: 16, business: 16, social: 16 },
+                manaAlloc: { wands: 0, cups: 0, swords: 0, pentacles: 0 },
+                dilemmaIdx: 0,
+                tarotFlipped: false,
+                telemetry: {
+                    visited: {},
+                    manaAdjustments: 0,
+                    dilemmaShownAt: 0,
+                    decisionTimesMs: []
+                },
+                report: null
+            };
+        }
+
+        /* =========================================================
+           4. 背景星空与金色尘埃画布
+        ========================================================= */
+        function initCosmosCanvas() {
+            const canvas = document.getElementById('cosmos-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                const count = Math.min(115, Math.floor((canvas.width * canvas.height) / 12000));
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 1.6 + 0.4,
+                    isGold: Math.random() > 0.52,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 0.014 + 0.004,
+                    vy: -(Math.random() * 0.14 + 0.04)
+                }));
+            }
+
+            function render() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    p.phase += p.speed;
+                    p.y += p.vy;
+                    if (p.y < -5) { p.y = canvas.height + 5; p.x = Math.random() * canvas.width; }
+                    const alpha = 0.18 + Math.abs(Math.sin(p.phase)) * 0.72;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.isGold
+                        ? `rgba(243, 229, 171, ${alpha.toFixed(2)})`
+                        : `rgba(186, 168, 255, ${(alpha * 0.72).toFixed(2)})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(render);
+            }
+
+            window.addEventListener('resize', () => {
+                resize();
+                if (State.act === 4 && State.report) drawAstralRadar(State.report.normInterests);
+            });
+            resize();
+            render();
+        }
+
+        /* =========================================================
+           5. 通用 UI 工具：Toast 与幕次切换
+        ========================================================= */
+        function showToast(text) {
+            const box = document.getElementById('toast-box');
+            box.innerHTML = '';
+            const el = document.createElement('div');
+            el.className = 'px-4 py-2 rounded-xl bg-[#151026]/95 border border-[#d4af37]/60 text-[#f3e5ab] text-xs sm:text-sm shadow-2xl transition-all duration-300 opacity-0 -translate-y-2';
+            el.textContent = text;
+            box.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('opacity-0', '-translate-y-2'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 2300);
+        }
+
+        function switchAct(num) {
+            State.act = num;
+            document.querySelectorAll('.act-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`act-${num}`).classList.add('active');
+
+            for (let i = 1; i <= 4; i++) {
+                const el = document.getElementById(`rune-step-${i}`);
+                if (!el) continue;
+                if (i === num) {
+                    el.className = 'px-2.5 py-1 rounded-full border border-[#d4af37] bg-[#5d2a5c]/50 text-[#f3e5ab] font-bold shadow-[0_0_12px_rgba(212,175,55,0.35)] transition';
+                } else if (i < num) {
+                    el.className = 'px-2.5 py-1 rounded-full border border-[#d4af37]/50 text-[#d4af37] transition';
+                } else {
+                    el.className = 'px-2.5 py-1 rounded-full border border-[#d4af37]/20 text-[#ebe1cc]/40 transition';
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================
+           6. 序章 -> 第一幕：秘境星图探索
+        ========================================================= */
+        function beginSanctuary() {
+            audio.playZoneExplore(0);
+            initState();
+            renderMapLandmarks();
+            updateAct1HUD();
+            switchAct(1);
+            showToast('✦ 命运星盘已启封，请随心探索秘境地标');
+        }
+
+        function renderMapLandmarks() {
+            const layer = document.getElementById('map-landmarks-layer');
+            layer.innerHTML = '';
+
+            LANDMARKS.forEach(lm => {
+                const visits = State.telemetry.visited[lm.id] || 0;
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.setAttribute('class', 'landmark-node');
+                g.setAttribute('onclick', `openLandmark('${lm.id}')`);
+
+                g.innerHTML = `
+                    <circle cx="${lm.x}" cy="${lm.y}" r="28" fill="#d4af37" opacity="0.16" class="rune-ring"/>
+                    <circle cx="${lm.x}" cy="${lm.y}" r="23" fill="#151026" stroke="${visits > 0 ? '#f3e5ab' : '#d4af37'}" stroke-width="${visits > 0 ? 2.8 : 1.8}"/>
+                    <text x="${lm.x}" y="${lm.y + 7}" text-anchor="middle" font-size="20">${lm.emoji}</text>
+                    <rect x="${lm.x - 46}" y="${lm.y + 27}" width="92" height="22" rx="11" fill="rgba(11,8,20,0.92)" stroke="rgba(212,175,55,0.5)" stroke-width="1"/>
+                    <text x="${lm.x}" y="${lm.y + 42}" text-anchor="middle" fill="#f3e5ab" font-size="11" font-weight="700">${lm.name}</text>
+                    ${visits > 0 ? `
+                        <circle cx="${lm.x + 18}" cy="${lm.y - 18}" r="9.5" fill="#7f2438" stroke="#f3e5ab" stroke-width="1.5"/>
+                        <text x="${lm.x + 18}" y="${lm.y - 14}" text-anchor="middle" fill="#f3e5ab" font-size="10" font-weight="900">${visits}</text>
+                    ` : ''}
+                `;
+                layer.appendChild(g);
+            });
+        }
+
+        function openLandmark(id) {
+            const lm = LANDMARKS.find(item => item.id === id);
+            if (!lm) return;
+            if (State.stepsLeft <= 0) {
+                audio.playClick();
+                showToast('6 步星尘已全部耗尽，请前往圣物祭坛！');
+                return;
+            }
+
+            audio.playZoneExplore(lm.idx);
+            const visits = State.telemetry.visited[id] || 0;
+            const eventData = visits === 0 ? lm.first : lm.deep;
+
+            document.getElementById('lore-emoji').textContent = lm.emoji;
+            document.getElementById('lore-title').textContent = lm.name;
+            document.getElementById('lore-sub').textContent = visits === 0
+                ? `${lm.tag} · 初次踏足`
+                : `${lm.tag} · 第 ${visits + 1} 次深度冥想`;
+            document.getElementById('lore-text').textContent = eventData.text;
+
+            const box = document.getElementById('lore-choices');
+            box.innerHTML = '';
+            eventData.choices.forEach((ch, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 rounded-xl bg-[#151026]/90 hover:bg-[#5d2a5c]/45 border border-[#d4af37]/40 hover:border-[#f3e5ab] transition text-sm text-[#ebe1cc] flex items-start gap-3 cursor-pointer';
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-full border border-[#d4af37] text-[#f3e5ab] font-cinzel text-xs flex items-center justify-center shrink-0 mt-0.5">${idx === 0 ? 'I' : 'II'}</span>
+                    <span>${ch.label}</span>
+                `;
+                btn.onclick = () => resolveLandmarkChoice(lm, ch);
+                box.appendChild(btn);
+            });
+
+            const modal = document.getElementById('lore-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLoreModal() {
+            audio.playClick();
+            const modal = document.getElementById('lore-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function resolveLandmarkChoice(lm, choice) {
+            audio.playClick();
+            State.stepsLeft -= 1;
+            State.telemetry.visited[lm.id] = (State.telemetry.visited[lm.id] || 0) + 1;
+
+            for (const [k, v] of Object.entries(choice.fx)) {
+                if (State.scores[k] !== undefined) State.scores[k] += v;
+                if (State.interests[k] !== undefined) State.interests[k] += v;
+            }
+
+            const modal = document.getElementById('lore-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            renderMapLandmarks();
+            updateAct1HUD(lm.name);
+            showToast(choice.msg);
+        }
+
+        function updateAct1HUD(lastName) {
+            const unique = Object.keys(State.telemetry.visited).length;
+            document.getElementById('steps-left').textContent = State.stepsLeft;
+            document.getElementById('unique-zones').textContent = unique;
+            document.getElementById('btn-to-act2').disabled = State.stepsLeft > 0;
+
+            const logEl = document.getElementById('map-lore-log');
+            if (lastName) {
+                logEl.textContent = State.stepsLeft > 0
+                    ? `✦ 已在「${lastName}」留下星象足迹，剩余 ${State.stepsLeft} 步星尘。`
+                    : `✦ 秘境游历圆满完成，请点击右上方「前往圣物祭坛」。`;
+            } else {
+                logEl.textContent = '✦ 秘境迷雾正在散去，请点击任意发光符文开启游历……';
+            }
+        }
+
+        function goToAct2() {
+            audio.playZoneExplore(2);
+            renderRelics();
+            switchAct(2);
+        }
+
+        /* =========================================================
+           7. 第二幕：四圣物魔力灌注
+        ========================================================= */
+        function renderRelics() {
+            const grid = document.getElementById('relics-grid');
+            grid.innerHTML = '';
+
+            RELICS.forEach(r => {
+                const val = State.manaAlloc[r.id];
+                const card = document.createElement('div');
+                card.className = 'tarot-panel rounded-2xl p-5 flex flex-col justify-between gap-4';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-[#5d2a5c]/35 border border-[#d4af37]/50 flex items-center justify-center text-2xl shrink-0">${r.emoji}</div>
+                            <div>
+                                <div class="font-cinzel text-[10px] tracking-[0.2em] text-[#d4af37]">${r.en}</div>
+                                <h3 class="font-bold text-[#f3e5ab] text-base">${r.name}</h3>
+                                <p class="text-xs text-[#ebe1cc]/75 mt-0.5">${r.desc}</p>
+                            </div>
+                        </div>
+                        <span id="relic-val-${r.id}" class="font-cinzel text-2xl font-black text-[#f3e5ab]">${val}</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="adjustMana('${r.id}', -1)" class="btn-arcane w-9 h-9 rounded-lg font-bold text-base flex items-center justify-center cursor-pointer shrink-0">−</button>
+                        <div class="flex-1 h-3 rounded-full bg-[#0b0814] border border-[#d4af37]/35 overflow-hidden">
+                            <div id="relic-bar-${r.id}" class="mana-fill h-full" style="width: ${val * 10}%"></div>
+                        </div>
+                        <button onclick="adjustMana('${r.id}', 1)" class="btn-arcane w-9 h-9 rounded-lg font-bold text-base flex items-center justify-center cursor-pointer shrink-0">+</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            updateManaHUD();
+        }
+
+        function adjustMana(id, delta) {
+            const used = Object.values(State.manaAlloc).reduce((a, b) => a + b, 0);
+            const cur = State.manaAlloc[id];
+
+            if (delta > 0 && used >= 10) {
+                audio.playClick();
+                showToast('10 颗星光魔力结晶已全部灌注，可先收回其他圣物的结晶再调整。');
+                return;
+            }
+            if (delta < 0 && cur <= 0) return;
+
+            State.manaAlloc[id] = cur + delta;
+            State.telemetry.manaAdjustments += 1;
+            audio.playManaDrop(State.manaAlloc[id], delta > 0);
+            updateManaHUD();
+        }
+
+        function updateManaHUD() {
+            const used = Object.values(State.manaAlloc).reduce((a, b) => a + b, 0);
+            const left = 10 - used;
+            document.getElementById('mana-left').textContent = left;
+
+            const drops = document.getElementById('mana-drops-bar');
+            drops.innerHTML = '';
+            for (let i = 0; i < 10; i++) {
+                const d = document.createElement('div');
+                d.className = i < left
+                    ? 'w-3.5 h-3.5 rounded-full bg-[#f3e5ab] shadow-[0_0_10px_#d4af37] transition-all'
+                    : 'w-3.5 h-3.5 rounded-full bg-[#151026] border border-[#d4af37]/35 transition-all';
+                drops.appendChild(d);
+            }
+
+            RELICS.forEach(r => {
+                const v = State.manaAlloc[r.id];
+                const vEl = document.getElementById(`relic-val-${r.id}`);
+                const bEl = document.getElementById(`relic-bar-${r.id}`);
+                if (vEl) vEl.textContent = v;
+                if (bEl) bEl.style.width = `${v * 10}%`;
+            });
+
+            document.getElementById('btn-to-act3').disabled = (left !== 0);
+        }
+
+        function goToAct3() {
+            audio.playZoneExplore(4);
+            RELICS.forEach(r => {
+                const cnt = State.manaAlloc[r.id];
+                for (const [k, v] of Object.entries(r.fx)) {
+                    if (State.scores[k] !== undefined) State.scores[k] += v * cnt;
+                    if (State.interests[k] !== undefined) State.interests[k] += v * cnt;
+                }
+            });
+            State.dilemmaIdx = 0;
+            renderDilemma();
+            switchAct(3);
+        }
+
+        /* =========================================================
+           8. 第三幕：炼金天平与 3D 塔罗抉择
+        ========================================================= */
+        let dilemmaLocked = false;
+        let scaleHoverReady = true;
+        function tiltAlchemicalScale(angleDeg) {
+            const rad = (angleDeg * Math.PI) / 180;
+            const armLen = 128;
+            const dx = armLen * (1 - Math.cos(rad));
+            const dy = armLen * Math.sin(rad);
+            document.getElementById('alchemical-beam').style.transform = `rotate(${angleDeg}deg)`;
+            document.getElementById('alchemical-pan-left').style.transform = `translate(${dx.toFixed(2)}px, ${(-dy).toFixed(2)}px)`;
+            document.getElementById('alchemical-pan-right').style.transform = `translate(${(-dx).toFixed(2)}px, ${dy.toFixed(2)}px)`;
+        }
+
+        function renderDilemma() {
+            const d = DILEMMAS[State.dilemmaIdx];
+            State.telemetry.dilemmaShownAt = Date.now();
+            scaleHoverReady = false;
+            tiltAlchemicalScale(0);
+            setTimeout(() => { scaleHoverReady = true; }, 180);
+
+            document.getElementById('dilemma-index').textContent = State.dilemmaIdx + 1;
+            document.getElementById('dilemma-title').textContent = d.title;
+            document.getElementById('dilemma-desc').textContent = d.desc;
+
+            const container = document.getElementById('dilemma-cards');
+            container.innerHTML = '';
+
+            ['left', 'right'].forEach(side => {
+                const opt = d[side];
+                const wrap = document.createElement('div');
+                wrap.className = 'tarot-perspective h-[250px] sm:h-[265px] cursor-pointer';
+                wrap.onmouseenter = () => {
+                    if (!dilemmaLocked && scaleHoverReady) tiltAlchemicalScale(side === 'left' ? -13 : 13);
+                };
+                wrap.onmouseleave = () => {
+                    if (!dilemmaLocked) tiltAlchemicalScale(0);
+                };
+                wrap.onclick = () => selectDilemmaCard(side, opt, wrap);
+
+                wrap.innerHTML = `
+                    <div class="tarot-card-inner">
+                        <div class="tarot-face tarot-panel p-5 flex flex-col justify-between hover:border-[#f3e5ab] transition group">
+                            <div class="flex items-center justify-between text-xs font-cinzel text-[#d4af37]">
+                                <span>${opt.numeral}</span>
+                                <span class="text-xl">${opt.emoji}</span>
+                            </div>
+                            <div class="my-2">
+                                <h3 class="text-lg font-bold text-[#f3e5ab] tracking-wider mb-2 group-hover:text-white transition">${opt.title}</h3>
+                                <p class="text-xs sm:text-sm text-[#ebe1cc]/85 leading-relaxed">${opt.text}</p>
+                            </div>
+                            <div class="text-right text-[11px] font-cinzel text-[#d4af37]/80">✦ 点击择此命牌</div>
+                        </div>
+                        <div class="tarot-face tarot-face-back tarot-panel flex flex-col items-center justify-center p-6 border-2 border-[#f3e5ab] bg-gradient-to-b from-[#2f173c] to-[#120c24]">
+                            <div class="text-3xl mb-2">✦</div>
+                            <div class="font-cinzel text-xs tracking-[0.25em] text-[#f3e5ab]">DESTINY SEALED</div>
+                            <div class="text-sm text-[#ebe1cc] mt-1">星象已铭刻你的抉择</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(wrap);
+            });
+        }
+
+        function selectDilemmaCard(side, opt, cardWrap) {
+            if (dilemmaLocked) return;
+            dilemmaLocked = true;
+
+            const latency = Date.now() - State.telemetry.dilemmaShownAt;
+            State.telemetry.decisionTimesMs.push(latency);
+
+            tiltAlchemicalScale(side === 'left' ? -16 : 16);
+            audio.playScaleTilt(side);
+
+            cardWrap.querySelector('.tarot-card-inner').classList.add('is-flipped');
+
+            for (const [k, v] of Object.entries(opt.fx)) {
+                if (State.scores[k] !== undefined) State.scores[k] += v;
+                if (State.interests[k] !== undefined) State.interests[k] += v;
+            }
+
+            setTimeout(() => {
+                dilemmaLocked = false;
+                if (State.dilemmaIdx < DILEMMAS.length - 1) {
+                    State.dilemmaIdx += 1;
+                    renderDilemma();
+                } else {
+                    buildGrimoireReport();
+                }
+            }, 820);
+        }
+
+        /* =========================================================
+           9. 终章：生成大阿卡纳启示录
+        ========================================================= */
+        function buildGrimoireReport() {
+            const pairs = [
+                { l: 'E', r: 'I', lName: '外倾星火 E', rName: '内倾静渊 I' },
+                { l: 'S', r: 'N', lName: '实感锻造 S', rName: '直觉灵视 N' },
+                { l: 'T', r: 'F', lName: '理性之刃 T', rName: '共情圣杯 F' },
+                { l: 'J', r: 'P', lName: '秩序星轨 J', rName: '自由流风 P' }
+            ];
+
+            let mbti = '';
+            const spectrum = pairs.map(p => {
+                const lv = State.scores[p.l];
+                const rv = State.scores[p.r];
+                let lPct = Math.round((lv / (lv + rv)) * 100);
+                if (lPct === 50) lPct = lv >= rv ? 51 : 49;
+                mbti += lPct >= 50 ? p.l : p.r;
+                return { ...p, lPct, rPct: 100 - lPct };
+            });
+
+            const maxI = Math.max(...Object.values(State.interests), 35);
+            const normInterests = {};
+            for (const [k, v] of Object.entries(State.interests)) {
+                normInterests[k] = Math.min(100, Math.round((v / maxI) * 90 + 10));
+            }
+
+            const visitedCounts = Object.values(State.telemetry.visited);
+            const uniqueCount = visitedCounts.length;
+            const maxDepth = visitedCounts.length ? Math.max(...visitedCounts) : 1;
+            const avgSec = State.telemetry.decisionTimesMs.length
+                ? (State.telemetry.decisionTimesMs.reduce((a, b) => a + b, 0) / State.telemetry.decisionTimesMs.length / 1000).toFixed(1)
+                : '3.5';
+
+            const topAxes = Object.entries(normInterests).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]);
+            const topCareers = CAREERS.map(c => {
+                let score = 71;
+                c.dims.forEach(d => {
+                    if (mbti.includes(d)) score += 8;
+                    if (topAxes.includes(d)) score += 7;
+                });
+                return { ...c, match: Math.min(98, score) };
+            }).sort((a, b) => b.match - a.match).slice(0, 3);
+
+            State.report = {
+                mbti,
+                archetype: TAROT_ARCHETYPES[mbti],
+                spectrum,
+                normInterests,
+                uniqueCount,
+                maxDepth,
+                hesitation: State.telemetry.manaAdjustments,
+                avgSec,
+                topCareers
+            };
+
+            renderGrimoireDOM(State.report);
+            switchAct(4);
+            requestAnimationFrame(() => drawAstralRadar(normInterests));
+        }
+
+        function renderGrimoireDOM(rep) {
+            State.tarotFlipped = false;
+            document.getElementById('main-tarot-inner').classList.remove('is-flipped');
+            document.getElementById('flip-hint-text').style.display = 'block';
+
+            document.getElementById('tarot-numeral').textContent = rep.archetype.num;
+            document.getElementById('tarot-mbti-badge').textContent = rep.mbti;
+            document.getElementById('tarot-archetype-name').textContent = rep.archetype.name;
+            document.getElementById('tarot-prophecy').textContent = rep.archetype.prophecy;
+
+            document.getElementById('tarot-sigil-box').innerHTML = `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_0_16px_rgba(212,175,55,0.55)]">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1" stroke-dasharray="3 3"/>
+                    <path d="${rep.archetype.sigil}" fill="rgba(212,175,55,0.16)" stroke="#f3e5ab" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+            `;
+
+            document.getElementById('tarot-keywords').innerHTML = rep.archetype.tags.map(t =>
+                `<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-[#5d2a5c]/45 border border-[#d4af37]/45 text-[#f3e5ab]">✦ ${t}</span>`
+            ).join('');
+
+            document.getElementById('mbti-spectrum-bars').innerHTML = rep.spectrum.map(s => `
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="${s.lPct >= 50 ? 'text-[#f3e5ab] font-bold' : 'text-[#ebe1cc]/50'}">${s.lName} ${s.lPct}%</span>
+                        <span class="${s.rPct > 50 ? 'text-[#f3e5ab] font-bold' : 'text-[#ebe1cc]/50'}">${s.rPct}% ${s.rName}</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-[#0b0814] border border-[#d4af37]/30 overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-[#7f2438] via-[#d4af37] to-[#f3e5ab]" style="width: ${s.lPct}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            const exploreStyle = rep.uniqueCount >= 5 ? '广域游历型星行者' : (rep.maxDepth >= 3 ? '垂直深潜型秘术师' : '均衡探索型旅人');
+            const speedNote = Number(rep.avgSec) < 4.5 ? '直觉敏锐，惯于顺应第一瞬间的灵魂召唤。' : '思虑深沉，习惯在天平两端反复权衡后再落子。';
+            document.getElementById('telemetry-grid').innerHTML = `
+                <div class="p-4 rounded-xl bg-[#0b0814]/70 border border-[#d4af37]/30">
+                    <div class="text-xs text-[#d4af37] mb-1">🗺️ 广度 vs 深度</div>
+                    <div class="text-lg font-bold text-[#f3e5ab] mb-1">${exploreStyle}</div>
+                    <p class="text-xs text-[#ebe1cc]/75">踏足 ${rep.uniqueCount}/6 处秘境，单一秘境最深冥想 ${rep.maxDepth} 次。</p>
+                </div>
+                <div class="p-4 rounded-xl bg-[#0b0814]/70 border border-[#d4af37]/30">
+                    <div class="text-xs text-[#d4af37] mb-1">⚖️ 魔力权衡指数</div>
+                    <div class="text-lg font-bold text-[#f3e5ab] mb-1">微调 ${rep.hesitation} 次</div>
+                    <p class="text-xs text-[#ebe1cc]/75">${rep.hesitation > 14 ? '你对资源配置精益求精，追求内心秩序的完美平衡。' : '你的魔力灌注干脆利落，内心早有清晰偏向。'}</p>
+                </div>
+                <div class="p-4 rounded-xl bg-[#0b0814]/70 border border-[#d4af37]/30">
+                    <div class="text-xs text-[#d4af37] mb-1">⚡ 平均直觉响应</div>
+                    <div class="text-lg font-bold text-[#f3e5ab] mb-1">${rep.avgSec} 秒 / 抉择</div>
+                    <p class="text-xs text-[#ebe1cc]/75">${speedNote}</p>
+                </div>
+            `;
+
+            document.getElementById('career-prophecies').innerHTML = rep.topCareers.map(c => `
+                <div class="p-4 rounded-xl bg-[#0b0814]/70 border border-[#d4af37]/35 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-[#d4af37]">✦ ${c.guild}</span>
+                            <span class="font-cinzel text-xs px-2 py-0.5 rounded bg-[#5d2a5c]/55 border border-[#d4af37]/45 text-[#f3e5ab]">${c.match}%</span>
+                        </div>
+                        <h4 class="font-bold text-[#f3e5ab] text-sm sm:text-base mb-1.5">${c.modern}</h4>
+                        <p class="text-xs text-[#ebe1cc]/80 leading-relaxed">${c.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            const fellows = [
+                { guild: '星穹观星会', name: '林间星语者', mbti: rep.mbti, quote: '“在遗忘书库和星辉古塔间徘徊许久，原来你也看到了相似的星轨。”', likes: 24 },
+                { guild: '圣杯诗社', name: '午夜鲁特琴手', mbti: rep.mbti.slice(0, 3) + (rep.mbti[3] === 'J' ? 'P' : 'J'), quote: '“把 6 颗结晶都倒进了圣杯，正在寻找一起做独立项目的同频伙伴！”', likes: 19 },
+                { guild: '炼金开拓团', name: '镀金罗盘旅人', mbti: (rep.mbti[0] === 'E' ? 'I' : 'E') + rep.mbti.slice(1), quote: '“刚翻开本命塔罗就被准到了，欢迎来同频秘社聊聊职业转型。”', likes: 31 }
+            ];
+            document.getElementById('guild-fellows').innerHTML = fellows.map((f, idx) => `
+                <div class="p-4 rounded-xl bg-[#0b0814]/70 border border-[#d4af37]/30 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-[11px] text-[#d4af37]">✦ ${f.guild}</span>
+                            <span class="font-cinzel text-[11px] px-2 py-0.5 rounded bg-[#7f2438]/55 border border-[#d4af37]/40 text-[#f3e5ab]">${f.mbti}</span>
+                        </div>
+                        <div class="font-bold text-[#f3e5ab] text-sm mb-1.5">${f.name}</div>
+                        <p class="text-xs text-[#ebe1cc]/80 leading-relaxed">${f.quote}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="joinGuild(this, '${f.guild}')" class="btn-gold flex-1 py-2 rounded-lg text-xs font-bold cursor-pointer">加入秘社</button>
+                        <button onclick="resonateFellow(this, ${idx})" data-count="${f.likes}" class="btn-arcane px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer">
+                            <span>✦</span><span class="font-cinzel">${f.likes}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function flipMainTarotCard() {
+            const inner = document.getElementById('main-tarot-inner');
+            if (!State.tarotFlipped) {
+                State.tarotFlipped = true;
+                inner.classList.add('is-flipped');
+                document.getElementById('flip-hint-text').style.display = 'none';
+                audio.playTarotReveal();
+            } else {
+                audio.playClick();
+                inner.classList.toggle('is-flipped');
+            }
+        }
+
+        function joinGuild(btn, guildName) {
+            if (btn.dataset.joined === '1') return;
+            btn.dataset.joined = '1';
+            audio.playZoneExplore(5);
+            btn.textContent = '✓ 已加入';
+            btn.className = 'flex-1 py-2 rounded-lg text-xs font-bold bg-[#5d2a5c]/60 border border-[#f3e5ab] text-[#f3e5ab] cursor-default';
+            showToast(`✦ 欢迎加入「${guildName}」，同频星轨已连接`);
+        }
+
+        function resonateFellow(btn, idx) {
+            if (btn.dataset.resonated === '1') return;
+            btn.dataset.resonated = '1';
+            const next = parseInt(btn.dataset.count, 10) + 1;
+            audio.playManaDrop(idx + 5, true);
+            btn.innerHTML = `<span>✨</span><span class="font-cinzel">${next}</span>`;
+            btn.className = 'px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1 bg-[#5d2a5c]/60 border border-[#f3e5ab] text-[#f3e5ab] cursor-default';
+            showToast('✦ 星光共鸣已送达同频旅人');
+        }
+
+        /* =========================================================
+           10. 高清 Canvas 六维秘境兴趣星盘雷达图
+        ========================================================= */
+        function drawAstralRadar(interests) {
+            const canvas = document.getElementById('astral-radar');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const size = Math.min(310, canvas.parentElement.clientWidth || 290);
+
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+            canvas.style.width = `${size}px`;
+            canvas.style.height = `${size}px`;
+            ctx.scale(dpr, dpr);
+
+            const cx = size / 2;
+            const cy = size / 2;
+            const radius = size * 0.33;
+            const axes = [
+                { k: 'logic', label: '奥术逻辑' },
+                { k: 'art', label: '吟游艺术' },
+                { k: 'nature', label: '自然共鸣' },
+                { k: 'humanities', label: '秘史人文' },
+                { k: 'business', label: '黄金商道' },
+                { k: 'social', label: '圣殿社交' }
+            ];
+            const n = axes.length;
+
+            ctx.clearRect(0, 0, size, size);
+
+            for (let lvl = 1; lvl <= 4; lvl++) {
+                const r = (radius / 4) * lvl;
+                ctx.beginPath();
+                for (let i = 0; i < n; i++) {
+                    const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+                    const x = cx + r * Math.cos(a);
+                    const y = cy + r * Math.sin(a);
+                    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = 'rgba(212, 175, 55, 0.24)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+
+            ctx.font = '600 11.5px "Noto Serif SC", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            axes.forEach((ax, i) => {
+                const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx + radius * Math.cos(a), cy + radius * Math.sin(a));
+                ctx.strokeStyle = 'rgba(212, 175, 55, 0.22)';
+                ctx.stroke();
+
+                const lx = cx + (radius + 26) * Math.cos(a);
+                const ly = cy + (radius + 20) * Math.sin(a);
+                ctx.fillStyle = '#f3e5ab';
+                ctx.fillText(ax.label, lx, ly);
+            });
+
+            const pts = [];
+            ctx.beginPath();
+            axes.forEach((ax, i) => {
+                const val = (interests[ax.k] || 25) / 100;
+                const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+                const x = cx + radius * val * Math.cos(a);
+                const y = cy + radius * val * Math.sin(a);
+                pts.push({ x, y });
+                i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            });
+            ctx.closePath();
+
+            const grad = ctx.createLinearGradient(0, 0, size, size);
+            grad.addColorStop(0, 'rgba(212, 175, 55, 0.48)');
+            grad.addColorStop(1, 'rgba(93, 42, 92, 0.55)');
+            ctx.fillStyle = grad;
+            ctx.fill();
+            ctx.strokeStyle = '#f3e5ab';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            pts.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 3.8, 0, Math.PI * 2);
+                ctx.fillStyle = '#f3e5ab';
+                ctx.fill();
+                ctx.strokeStyle = '#5d2a5c';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            });
+        }
+
+        function resetSanctuary() {
+            audio.playClick();
+            initState();
+            switchAct(0);
+            showToast('✦ 星盘已重置，随时可再次开启启示');
+        }
+
+        window.onload = function () {
+            initState();
+            initCosmosCanvas();
+        };
+    </script>
 </body>
 </html>
